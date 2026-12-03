@@ -110,13 +110,13 @@ npm install
 
 Create a `.env` file in the UI root directory:
 
-CAR_API_BASE_URL=http://localhost:5000/api
+VITE_CAR_API_BASE_URL=http://localhost:5000/api
 
 Use environment variables in your application instead of hardcoding API URLs.
 
 Example:
 
-const API_URL = import.meta.env.CAR_API_BASE_URL;
+const API_URL = import.meta.env.VITE_CAR_API_BASE_URL;
 
 
 ## Run Development Server

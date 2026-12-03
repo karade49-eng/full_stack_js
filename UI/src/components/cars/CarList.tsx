@@ -2,11 +2,12 @@ import type { Car } from "../../features/cars/car.types";
 import CarCard from "./CarCard";
 
 interface Props {
-  cars: Car[];
+  cars?: Car[];
 }
 
 const CarList = ({ cars }: Props) => {
-  if (cars.length === 0) {
+
+  if (!cars || cars.length === 0) {
     return <p>No cars available.</p>;
   }
 
