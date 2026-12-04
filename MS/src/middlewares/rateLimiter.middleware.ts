@@ -1,5 +1,6 @@
 import rateLimit from "express-rate-limit";
 
+// To protect your API from excessive requests.
 export const rateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,

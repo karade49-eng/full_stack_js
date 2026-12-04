@@ -4,6 +4,8 @@ import {
   NextFunction
 } from "express";
 
+// To handle errors from the entire application in one centralized place.
+
 export const errorHandler = (
   err: Error,
   req: Request,

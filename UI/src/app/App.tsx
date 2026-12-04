@@ -1,47 +1,23 @@
 import { useEffect, useState } from "react";
 
 import CarList from "../components/cars/CarList";
-import { getCars } from "../features/cars/car.service";
-import type { Car } from "../features/cars/car.types";
-
+import { getCars } from "../features/cars/car.api";
 import "./App.css";
+import { useAsync } from "../hooks/useAsync";
+import Loader from "../components/common/Loader";
+import ErrorMessage from "../components/common/ErrorMessage";
 
 function App() {
-  const [cars, setCars] = useState<Car[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+   const {
+    data: cars,
+    loading,
+    error,
+    execute
+  } = useAsync<Awaited<ReturnType<typeof getCars>>>();
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    const fetchCars = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const data = await getCars();
-
-        setCars(data);
-      } catch {
-        setError("Unable to fetch cars. Please try again.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCars();
-
-    return () => controller.abort();
-  }, []);
-
-  if (loading) {
-    return <h2>Loading cars...</h2>;
-  }
-
-  if (error) {
-    return <h2>{error}</h2>;
-  }
-
+    execute(getCars);
+  }, [execute]);
   return (
     <div className="app">
       <header>
@@ -50,7 +26,18 @@ function App() {
       </header>
 
       <main>
-        <CarList cars={cars} />
+        {loading && <Loader message="Loading cars..." />}
+
+        {!loading && error && (
+          <ErrorMessage
+            message={error ?? undefined}
+            onRetry={() => execute(getCars)}
+          />
+        )}
+
+        {!loading && !error && (
+          <CarList cars={cars ?? []} />
+        )}
       </main>
       <footer>
         <p>&copy; 2023 Car Marketplace. All rights reserved.</p>

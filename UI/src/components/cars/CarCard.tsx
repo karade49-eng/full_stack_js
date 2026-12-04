@@ -1,4 +1,5 @@
 import type { Car } from "../../features/cars/car.types";
+import { formatPrice } from "../../utils/formatPrice";
 
 interface Props {
   car: Car;
@@ -21,7 +22,7 @@ interface Props {
         <div className="car-details">
           <span>{car.year}</span>
           <span>{car.colour}</span>
-          <span>{car.price}</span>
+          <span>{formatPrice(car.price)}</span>
         </div>
       </div>
     </div>
